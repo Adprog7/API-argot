@@ -9,7 +9,7 @@ import { UpdateArgotDto } from './dto/update-argot.dto';
 export class ArgotService {
   constructor(
     @InjectRepository(Argot)
-    private readonly argotRepository: Repository<Argot>, // On injecte la table Argot
+    private readonly argotRepository: Repository<Argot>,
   ) {}
 
   create(createArgotDto: CreateArgotDto) {
@@ -27,7 +27,7 @@ export class ArgotService {
 
   async update(id: number, updateArgotDto: UpdateArgotDto) {
     await this.argotRepository.update(id, updateArgotDto);
-    return this.findOne(id); // On renvoie le mot modifié
+    return this.findOne(id); 
   }
 
   remove(id: number) {
